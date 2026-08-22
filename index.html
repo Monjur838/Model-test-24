@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCS, NTRCA, BANK Preparation - Monjur Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Confetti JS for celebration effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            /* 3) Main function royal color scheme */
+            --bg-dark: #0a0c1b;
+            --bg-gradient: linear-gradient(135deg, #0b0d1b 0%, #1a1c4b 50%, #0d0f28 100%);
+            --card-bg: rgba(255, 255, 255, 0.07);
+            --accent: #38bdf8;
+            --correct: #00FF00;
+            --wrong: #FF0000;
+            --text-main: #ffffff;
+            --text-dim: #a5b4fc;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            scroll-behavior: smooth;
+            transition: background 0.4s ease;
+        }
+
+        /* Custom White Scrollbar */
+        html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        html::-webkit-scrollbar-track, body::-webkit-scrollbar-track, *::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.8);
+        }
+        html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, *::-webkit-scrollbar-thumb {
+            background: #ffffff !important;
+            border-radius: 6px;
+            border: 2px solid rgba(15, 23, 42, 0.5);
+        }
+        html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover, *::-webkit-scrollbar-thumb:hover {
+            background: #e2e8f0 !important;
+        }
+
+        /* 1) "Monjur Academy" Dynamic Stylish Color */
+        .monjur-title-styled {
+            font-size: 2.75rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffbe0b, #fb5607, #ff006e, #3a86ef);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: royal-glow 4s ease infinite;
+            letter-spacing: 0.5px;
+        }
+        @media (max-width: 640px) {
+            .monjur-title-styled {
+                font-size: 2rem;
+            }
+        }
+        @keyframes royal-glow {
+            0% { background-position: 0% 50%; filter: drop-shadow(0 0 10px rgba(255, 190, 11, 0.6)); }
+            50% { background-position: 100% 50%; filter: drop-shadow(0 0 18px rgba(251, 86, 7, 0.8)); }
+            100% { background-position: 0% 50%; filter: drop-shadow(0 0 10px rgba(255, 190, 11, 0.6)); }
+        }
+
+        /* 2) Signup Modal Royal Glass Background */
+        .signup-card-glass {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(99, 102, 241, 0.3);
+            border-radius: 1.5rem;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Glass Blue Card for Solving Efficiency */
+        .glass-card-blue {
+            background: rgba(14, 165, 233, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 150, 255, 0.2);
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+        .option-btn:hover:not(.locked) {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+        }
+        .option-btn.selected-option {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: var(--accent);
+            color: #fff;
+        }
+        .option-btn.correct {
+            background: rgba(0, 255, 136, 0.15) !important;
+            border-color: var(--correct) !important;
+            color: var(--correct) !important;
+        }
+        .option-btn.wrong {
+            background: rgba(255, 77, 109, 0.15) !important;
+            border-color: var(--wrong) !important;
+            color: var(--wrong) !important;
+        }
+        .answer-display {
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+            display: none;
+        }
+
+        /* AI Explanation Box Style */
+        .ai-explanation-box {
+            margin-top: 1rem;
+            padding: 1.25rem;
+            background: rgba(147, 51, 234, 0.12);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 1rem;
+            color: #e9d5ff;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge {
+            background: linear-gradient(90deg, #38bdf8, #6366f1);
+            padding: 0.25rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+        .search-box, .input-box {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 2rem;
+            padding: 0.5rem 1.25rem;
+            color: white;
+            outline: none;
+            width: 100%;
+        }
+        .search-box:focus, .input-box:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+        }
+        
+        .btn-finish-green {
+            background: rgba(16, 185, 129, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(52, 211, 153, 0.5);
+            color: #34d399;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-finish-green:hover {
+            background: rgba(16, 185, 129, 0.4);
+            border-color: #10b981;
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: #000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            z-index: 100;
+            transition: 0.3s;
+        }
+        .floating-btn:hover {
+            transform: scale(1.1);
+        }
+        .text-correct { color: #00FF00 !important; }
+        .text-wrong { color: #FF0000 !important; }
+        @media print {
+            body { background: white; color: black; }
+            .glass-card { border: 1px solid #ccc; box-shadow: none; break-inside: avoid; }
+            .no-print { display: none !important; }
+            .answer-display { display: block !important; color: black !important; border: 1px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 2) Perfect Sign Up Screen Modal -->
+<div id="startModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="signup-card-glass max-w-md w-full p-8 text-center relative border border-indigo-500/30">
+        <img src="logo.png" alt="Logo" class="absolute top-4 right-4 h-16 w-auto object-contain">
+
+        <div class="w-20 h-20 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl mt-2 shadow-inner">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <!-- 1) Monjur Academy Title -->
+        <h2 class="monjur-title-styled mb-2">Monjur Academy</h2>
+        <p class="text-indigo-200 text-sm mb-2">BCS, NTRCA, BANK Preparation Exam</p>
+        <p class="text-red-400 font-bold text-base my-2 bg-red-500/10 py-1 rounded-lg border border-red-500/20">Each wrong answer = - 0.25</p>
+        
+        <div class="space-y-4 text-left mt-4">
+            <div id="mcqCountDisplay" class="text-emerald-400 font-semibold text-center text-sm">
+                MCQ সংখ্যা = 39
+            </div>
+            <div>
+                <label class="text-sm text-indigo-200 mb-1 block">আপনার নাম লিখুন:</label>
+                <input type="text" id="candidateName" placeholder="আপনার নাম..." class="input-box">
+            </div>
+            <button onclick="startExam()" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-extrabold rounded-xl transition flex items-center justify-center gap-2 text-lg shadow-xl hover:scale-[1.02]">
+                <i class="fa-solid fa-play"></i> Start Exam
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 4) Header Section (Scroll করলে সাথে সাথে উপরে চলে যাবে - sticky বাদ দেওয়া হয়েছে) -->
+<header class="w-full py-6 px-6 no-print bg-[#0a0c1b]/90 border-b border-indigo-500/20">
+    <div class="max-w-6xl mx-auto flex flex-col gap-4">
+        <div class="flex items-start justify-between w-full">
+            <div class="text-left">
+                <!-- 1) Monjur Academy Title -->
+                <h1 class="monjur-title-styled text-3xl md:text-4xl">Monjur Academy</h1>
+                <p class="text-sm text-dim" id="displayCandidateName">Examinee: Guest</p>
+            </div>
+            
+            <img src="logo.png" alt="Logo" class="h-16 md:h-20 w-auto object-contain">
+        </div>
+        <div class="flex flex-wrap items-center justify-start gap-2 w-full">
+            <div class="relative">
+                <select id="bgColorSelect" onchange="changeBgColor(this.value)" class="bg-white/10 text-white text-sm rounded-lg px-3 py-2 outline-none border border-white/20 cursor-pointer hover:bg-white/20 transition">
+                    <option value="royal" class="bg-slate-900 text-white">Royal Indigo (Default)</option>
+                    <option value="midnight" class="bg-slate-900 text-white">Midnight Purple</option>
+                    <option value="emerald" class="bg-slate-900 text-white">Deep Emerald</option>
+                    <option value="charcoal" class="bg-slate-900 text-white">Charcoal Black</option>
+                    <option value="sunset" class="bg-slate-900 text-white">Sunset Crimson</option>
+                    <option value="ocean" class="bg-slate-900 text-white">Ocean Blue</option>
+                </select>
+            </div>
+            <input type="text" id="searchInput" placeholder="Search.." class="search-box max-w-[130px] sm:max-w-[160px]">
+            <div class="flex gap-1.5 flex-wrap items-center">
+                <button onclick="window.print()" class="p-2 bg-white/10 hover:bg-white/20 rounded-lg" title="Print"><i class="fa-solid fa-print"></i></button>
+                <button onclick="toggleAllAnswers(true)" class="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-xs sm:text-sm px-2.5 sm:px-3">Show All</button>
+                <button onclick="toggleAllAnswers(false)" class="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-xs sm:text-sm px-2.5 sm:px-3">Hide All</button>
+                <button onclick="restartExam()" class="p-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg text-xs sm:text-sm px-3 flex items-center gap-1.5 shadow-md transition">
+                    <i class="fa-solid fa-rotate-right"></i> Restart
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-4xl mx-auto py-10 px-4">
+    <div class="text-red-400 font-bold text-center text-lg mb-4 bg-red-500/10 py-2 rounded-xl border border-red-500/20">Each wrong answer = - 0.25</div>
+
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-8 bg-white/5 p-4 rounded-xl border border-white/10 no-print">
+        <div class="flex items-center gap-4 flex-wrap">
+            <span class="text-dim">Progress:</span>
+            <span id="scoreCounter" class="text-accent font-bold">0/39 Solved</span>
+        </div>
+        
+        <div class="flex items-center gap-2 bg-red-500/20 text-red-400 px-4 py-1.5 rounded-full border border-red-500/30 font-mono font-bold">
+            <i class="fa-solid fa-clock"></i>
+            <span id="timerDisplay">20:00</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <span id="correctCounter" class="text-correct font-bold">Correct: 0</span>
+            <span id="wrongCounter" class="text-wrong font-bold">Wrong: 0</span>
+        </div>
+    </div>
+
+    <div id="quizContainer" class="space-y-8">
+        <!-- Questions Dynamic -->
+    </div>
+
+    <div class="mt-12 text-center no-print flex justify-center">
+        <button onclick="finishExam(true)" class="btn-finish-green px-6 py-2.5 text-base font-bold rounded-xl flex items-center justify-center gap-2 tracking-wide">
+            <i class="fa-solid fa-paper-plane text-lg"></i> Finish Button
+        </button>
+    </div>
+
+    <section id="resultSection" class="hidden mt-12 p-8 glass-card border-accent text-center space-y-4">
+        <h2 class="text-3xl font-bold text-accent"><i class="fa-solid fa-trophy mr-2"></i> Exam Completed!</h2>
+        <p class="text-lg" id="resultSummary">You scored 0 out of 39</p>
+        
+        <div id="efficiencyContainer" class="mt-6"></div>
+
+        <div class="flex justify-center gap-4 pt-2 flex-wrap">
+            <button onclick="shareResultWhatsApp()" class="px-6 py-3 bg-green-600 hover:bg-green-500 text-white font-bold rounded-xl transition flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Share on WhatsApp
+            </button>
+            <button onclick="copyResultText()" class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl transition flex items-center gap-2">
+                <i class="fa-regular fa-copy"></i> Copy Result
+            </button>
+        </div>
+    </section>
+
+    <section id="rankSection" class="hidden mt-12 p-6 glass-card border-accent/40">
+        <h2 class="text-2xl font-bold mb-4 text-accent flex items-center gap-2">
+            <i class="fa-solid fa-ranking-star"></i> Leaderboard / Rank List
+        </h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-white/10 text-dim text-sm">
+                        <th class="py-2 px-3">Rank</th>
+                        <th class="py-2 px-3">Name</th>
+                        <th class="py-2 px-3">Net Score</th>
+                        <th class="py-2 px-3">Correct</th>
+                        <th class="py-2 px-3">Wrong</th>
+                        <th class="py-2 px-3">Negative</th>
+                    </tr>
+                </thead>
+                <tbody id="rankTableBody" class="divide-y divide-white/5 text-sm">
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="keySolutionSection" class="hidden mt-12 p-8 glass-card border-dashed border-2 border-accent/30">
+        <h2 class="text-2xl font-bold mb-6 text-accent">(Full Key Solution)</h2>
+        <div id="answerKeyGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-3 text-sm font-mono">
+        </div>
+        <button onclick="copyKey()" class="mt-8 w-full py-3 bg-accent text-black font-bold rounded-xl hover:bg-cyan-400 transition no-print">
+            <i class="fa-regular fa-copy mr-2"></i>Copy Answer Key
+        </button>
+    </section>
+</main>
+
+<div class="floating-btn no-print" onclick="window.scrollTo(0,0)" title="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+</div>
+
+<script>
+    // 7) API key completely removed.
+
+    // MCQ Questions Array
+    const questions = [
+{
+    q: "'বিনির্মাণ' শব্দে 'বি' উপসর্গটি কী অর্থে প্রযুক্ত হয়েছে?",
+    options: ["বিপরীতভাবে", "বিশেষ স্থান", "বিস্তৃতভাবে", "বিশেষভাবে"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+'বিনির্মাণ' শব্দে 'বি' উপসর্গটি <b>বিশেষভাবে</b> অর্থে ব্যবহৃত হয়েছে। বাংলা ভাষায় উপসর্গ মূল শব্দের আগে যুক্ত হয়ে শব্দের অর্থে পরিবর্তন বা বিশেষত্ব সৃষ্টি করে। 'বি' উপসর্গটি বিভিন্ন ক্ষেত্রে বিশেষ, বিচ্ছেদ, বিপরীত বা বিস্তার ইত্যাদি অর্থ প্রকাশ করতে পারে। এখানে 'বিনির্মাণ' বলতে বিশেষভাবে বা নতুনভাবে নির্মাণ করাকে বোঝায়।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) বিপরীতভাবে:</b> 'বি' উপসর্গ কখনো বিপরীত অর্থ প্রকাশ করতে পারে, তবে 'বিনির্মাণ' শব্দে এই অর্থ প্রযোজ্য নয়।<br>
+• <b>B) বিশেষ স্থান:</b> 'বি' উপসর্গের অর্থ হিসেবে বিশেষ স্থান এখানে প্রযোজ্য নয়।<br>
+• <b>C) বিস্তৃতভাবে:</b> 'বি' উপসর্গের এমন অর্থ কিছু শব্দে প্রসঙ্গভেদে থাকতে পারে, কিন্তু 'বিনির্মাণ'-এ তা নয়।<br>
+• <b>D) বিশেষভাবে:</b> সঠিক উত্তর। 'বিনির্মাণ' শব্দে 'বি' উপসর্গটি বিশেষভাবে অর্থে ব্যবহৃত হয়েছে।`
+  },
+  {
+    q: "'পানি' শব্দের প্রতিশব্দ কোনটি?",
+    options: ["নীর", "অনল", "অপ", "অনিল"],
+    a: 2,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+'পানি' শব্দের প্রতিশব্দ হলো <b>অপ</b>। 'অপ' সংস্কৃতজাত শব্দ, যার অর্থ জল বা পানি। বাংলা ভাষায় জল, পানি, নীর, বারি, সলিল, অম্বু, তোয় ইত্যাদি শব্দ পানির সমার্থক হিসেবে ব্যবহৃত হয়।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) নীর:</b> নীর অর্থ জল বা পানি। এটি 'পানি'-এর একটি প্রতিশব্দ হলেও প্রশ্নে প্রদত্ত সঠিক উত্তর 'অপ'।<br>
+• <b>B) অনল:</b> অনল অর্থ আগুন বা অগ্নি। এটি পানির প্রতিশব্দ নয়।<br>
+• <b>C) অপ:</b> সঠিক উত্তর। 'অপ' শব্দের অর্থ জল বা পানি।<br>
+• <b>D) অনিল:</b> অনিল অর্থ বায়ু বা বাতাস। এটি পানির প্রতিশব্দ নয়।`
+  },
+  {
+    q: "'অতিমাত্রা' কোন সমাস?",
+    options: ["দ্বন্দ্ব", "কর্মধারয়", "তৎপুরুষ", "অব্যয়ীভাব"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+'অতিমাত্রা' শব্দটি <b>অব্যয়ীভাব সমাস</b>-এর উদাহরণ। এখানে 'অতি' অব্যয় পদটি 'মাত্রা' পদের সঙ্গে যুক্ত হয়ে 'মাত্রার অধিক' বা 'অতিরিক্ত মাত্রা' অর্থ প্রকাশ করেছে। অব্যয় পদ পূর্বপদে থেকে যে সমাস গঠিত হয়, তাকে অব্যয়ীভাব সমাস বলে।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) দ্বন্দ্ব:</b> যে সমাসে উভয় পদের অর্থই সমানভাবে প্রধান থাকে, তাকে দ্বন্দ্ব সমাস বলে। 'অতিমাত্রা' দ্বন্দ্ব সমাস নয়।<br>
+• <b>B) কর্মধারয়:</b> যে সমাসে পরপদের অর্থ প্রধান এবং পূর্বপদ পরপদকে বিশেষিত করে, তাকে কর্মধারয় সমাস বলে। 'অতিমাত্রা' এখানে কর্মধারয় নয়।<br>
+• <b>C) তৎপুরুষ:</b> যে সমাসে পূর্বপদের বিভক্তি লোপ পায় এবং পরপদের অর্থ প্রধান হয়, তাকে তৎপুরুষ সমাস বলে।<br>
+• <b>D) অব্যয়ীভাব:</b> সঠিক উত্তর। 'অতি' অব্যয় পূর্বপদ হিসেবে ব্যবহৃত হয়ে 'অতিমাত্রা' শব্দটি গঠন করেছে।`
+  },
+  {
+    q: "শুদ্ধ বানানটি চিহ্নিত করুন।",
+    options: ["মুর্ধন্য", "মূর্ধন্ন", "মুর্ধণ্য", "মূর্ধন্য"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+শুদ্ধ বানান হলো <b>মূর্ধন্য</b>। 'মূর্ধন্য' শব্দের অর্থ মূর্ধা বা মাথার সঙ্গে সম্পর্কিত। বাংলা ব্যাকরণে 'মূর্ধন্য' বলতে জিহ্বার অগ্রভাগ মূর্ধায় স্পর্শ করে যে ধ্বনি উচ্চারিত হয়, তা বোঝানো হয়।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) মুর্ধন্য:</b> ভুল বানান। এখানে 'মূ' এবং 'র্ধ' এর সঠিক ব্যবহার হয়নি।<br>
+• <b>B) মূর্ধন্ন:</b> ভুল বানান। শব্দের শেষে 'ন্ন' ব্যবহার করা সঠিক নয়।<br>
+• <b>C) মুর্ধণ্য:</b> ভুল বানান। এখানে 'মূর্ধ' এবং 'ন্য' এর সঠিক বানান রক্ষা করা হয়নি।<br>
+• <b>D) মূর্ধন্য:</b> সঠিক উত্তর ও শুদ্ধ বানান।`
+  },
+  {
+    q: "'লম্বা দেওয়া' বাগধারাটির অর্থ—",
+    options: ["পরাজিত হওয়া", "প্রতারণা করা", "বিলম্ব করা", "পালানো"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+'লম্বা দেওয়া' বাগধারার অর্থ হলো <b>পালানো</b> বা দ্রুত সরে পড়া। বাংলা বাগধারায় শব্দগুলোর আক্ষরিক অর্থের পরিবর্তে একটি বিশেষ রূপক অর্থ প্রকাশ পায়।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) পরাজিত হওয়া:</b> কোনো প্রতিযোগিতা বা যুদ্ধে হেরে যাওয়াকে বোঝায়; 'লম্বা দেওয়া'-এর অর্থ নয়।<br>
+• <b>B) প্রতারণা করা:</b> কাউকে ঠকানো বা ধোঁকা দেওয়াকে বোঝায়; এটি বাগধারাটির অর্থ নয়।<br>
+• <b>C) বিলম্ব করা:</b> কোনো কাজ দেরিতে করা বা সময়ক্ষেপণ করা বোঝায়; এটি সঠিক অর্থ নয়।<br>
+• <b>D) পালানো:</b> সঠিক উত্তর। 'লম্বা দেওয়া' বলতে পালিয়ে যাওয়া বা দ্রুত সরে পড়া বোঝায়।`
+  },
+  {
+    q: "'রেস্তোরাঁ' কোন ভাষার শব্দ?",
+    options: ["পর্তুগিজ", "ইংরেজি", "ফরাসি", "আরবি"],
+    a: 2,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+'রেস্তোরাঁ' শব্দটি <b>ফরাসি</b> ভাষা থেকে বাংলায় এসেছে। French restaurant শব্দের অর্থ হলো খাবার পরিবেশনের স্থান বা ভোজনালয়। বাংলা ভাষায় এটি প্রচলিত বিদেশি শব্দ হিসেবে ব্যবহৃত হয়।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) পর্তুগিজ:</b> বাংলা ভাষায় পর্তুগিজ ভাষা থেকে অনেক শব্দ এসেছে, যেমন আলমারি, চাবি ইত্যাদি; 'রেস্তোরাঁ' পর্তুগিজ শব্দ নয়।<br>
+• <b>B) ইংরেজি:</b> ইংরেজি ভাষা থেকে বাংলায় অসংখ্য শব্দ এসেছে, কিন্তু 'রেস্তোরাঁ' ফরাসি উৎসের শব্দ।<br>
+• <b>C) ফরাসি:</b> সঠিক উত্তর। 'Restaurant' ফরাসি ভাষার শব্দ।<br>
+• <b>D) আরবি:</b> আরবি ভাষা থেকে বাংলায় বহু শব্দ এলেও 'রেস্তোরাঁ' আরবি শব্দ নয়।`
+  },
+  {
+    q: "'তিলে তৈল হয়' কোন কারকে কোন বিভক্তি?",
+    options: ["অধিকরণে সপ্তমী", "অপাদানে সপ্তমী", "করণে সপ্তমী", "কর্তৃকারকে সপ্তমী"],
+    a: 1,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+প্রদত্ত প্রশ্নের প্রচলিত পরীক্ষাভিত্তিক উত্তর হলো <b>অপাদানে সপ্তমী</b>। এখানে 'তিলে' শব্দে 'এ' বিভক্তি ব্যবহৃত হয়েছে এবং তিল থেকে তেল উৎপন্ন হওয়ার সম্পর্ক বোঝানো হয়েছে। বাংলা ব্যাকরণে উৎস বা উৎপত্তির সম্পর্ক বোঝাতে অপাদান কারক ব্যবহৃত হয়।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) অধিকরণে সপ্তমী:</b> অধিকরণ কারকে সাধারণত স্থান, কাল বা বিষয় বোঝানো হয়। প্রদত্ত পরীক্ষার উত্তর হিসেবে এটি গ্রহণ করা হয় না।<br>
+• <b>B) অপাদানে সপ্তমী:</b> সঠিক উত্তর। 'তিলে' শব্দে সপ্তমী বিভক্তি যুক্ত হয়ে উৎপত্তি বা উৎসের সম্পর্ক প্রকাশ করেছে।<br>
+• <b>C) করণে সপ্তমী:</b> করণ কারক দ্বারা কোনো কাজ সম্পাদনের উপায় বা যন্ত্র বোঝায়। এখানে সেই অর্থ প্রযোজ্য নয়।<br>
+• <b>D) কর্তৃকারকে সপ্তমী:</b> কর্তৃকারক কাজের কর্তা নির্দেশ করে; 'তিলে' এখানে কর্তা নয়।`
+  },
+  {
+    q: "বাংলা ব্যাকরণ প্রথম রচনা করেন কে?",
+    options: ["উইলিয়াম কেরি", "ঈশ্বরচন্দ্র বিদ্যাসাগর", "রাজা রামমোহন রায়", "এন. বি. হ্যালহেড"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+বাংলা ভাষার প্রথম ব্যাকরণগ্রন্থ রচনার কৃতিত্ব সাধারণত <b>এন. বি. হ্যালহেড</b>-কে দেওয়া হয়। তাঁর রচিত A Grammar of the Bengal Language ১৭৭৮ সালে প্রকাশিত হয়। এটি বাংলা ব্যাকরণচর্চার ইতিহাসে একটি গুরুত্বপূর্ণ প্রাথমিক গ্রন্থ।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) উইলিয়াম কেরি:</b> তিনি বাংলা ভাষা ও সাহিত্যচর্চায় গুরুত্বপূর্ণ অবদান রাখেন এবং বাংলা ব্যাকরণ ও অভিধান প্রণয়নেও কাজ করেন, তবে প্রথম বাংলা ব্যাকরণ রচনার কৃতিত্ব তাঁর নয়।<br>
+• <b>B) ঈশ্বরচন্দ্র বিদ্যাসাগর:</b> তিনি বাংলা গদ্য, বর্ণমালা ও ব্যাকরণচর্চায় গুরুত্বপূর্ণ অবদান রাখেন।<br>
+• <b>C) রাজা রামমোহন রায়:</b> তিনি বাংলা গদ্য ও সমাজসংস্কারে গুরুত্বপূর্ণ ভূমিকা রাখেন; তাঁর বাংলা ব্যাকরণচর্চাও ছিল, কিন্তু প্রথম বাংলা ব্যাকরণগ্রন্থের রচয়িতা নন।<br>
+• <b>D) এন. বি. হ্যালহেড:</b> সঠিক উত্তর। তাঁর A Grammar of the Bengal Language ১৭৭৮ সালে প্রকাশিত হয়।`
+  },
+  {
+    q: "উপকারীর অপকার করে যে—",
+    options: ["পরোপকারী", "কৃতজ্ঞ", "স্বার্থপর", "কৃতঘ্ন"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+যে ব্যক্তি উপকারীর উপকার স্বীকার না করে বরং তার অপকার করে, তাকে <b>কৃতঘ্ন</b> বলা হয়। 'কৃতঘ্ন' শব্দের অর্থ হলো যে উপকারীর উপকার স্বীকার করে না বা উপকারীর প্রতি অকৃতজ্ঞ আচরণ করে।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) পরোপকারী:</b> যে অন্যের উপকার করে, তাকে পরোপকারী বলা হয়।<br>
+• <b>B) কৃতজ্ঞ:</b> যে অন্যের উপকার স্বীকার করে এবং উপকারীর প্রতি কৃতজ্ঞ থাকে, তাকে কৃতজ্ঞ বলা হয়।<br>
+• <b>C) স্বার্থপর:</b> যে ব্যক্তি নিজের স্বার্থকে অধিক গুরুত্ব দেয়, তাকে স্বার্থপর বলা হয়।<br>
+• <b>D) কৃতঘ্ন:</b> সঠিক উত্তর। উপকারীর অপকার করে যে, তাকে কৃতঘ্ন বলা হয়।`
+  },
+  {
+    q: "কাজী নজরুল ইসলামের রচনা কোনটি?",
+    options: ["বনলতা সেন", "সোনার তরী", "পথের পাঁচালী", "সঞ্চিতা"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+<b>সঞ্চিতা</b> কাজী নজরুল ইসলামের একটি বিখ্যাত কাব্যগ্রন্থ। এটি নজরুলের বিভিন্ন সময়ের কবিতার সংকলন। কাজী নজরুল ইসলাম বাংলা সাহিত্যের বিদ্রোহী কবি হিসেবে পরিচিত।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) বনলতা সেন:</b> জীবনানন্দ দাশের বিখ্যাত কাব্যগ্রন্থ ও কবিতা।<br>
+• <b>B) সোনার তরী:</b> রবীন্দ্রনাথ ঠাকুরের বিখ্যাত কাব্যগ্রন্থ।<br>
+• <b>C) পথের পাঁচালী:</b> বিভূতিভূষণ বন্দ্যোপাধ্যায়ের বিখ্যাত উপন্যাস।<br>
+• <b>D) সঞ্চিতা:</b> সঠিক উত্তর। এটি কাজী নজরুল ইসলামের বিখ্যাত কাব্যসংকলন।`
+  },
+  {
+    q: "'Cut up' means—",
+    options: ["collect", "continue", "tolerate", "separate"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+'Cut up' একটি phrasal verb, যার একটি প্রচলিত অর্থ হলো <b>separate</b> বা কেটে আলাদা করা। কোনো কিছুকে কেটে টুকরো করা বা পৃথক করাকে বোঝাতেও এটি ব্যবহৃত হয়।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) collect:</b> অর্থ সংগ্রহ করা। 'Cut up'-এর অর্থ নয়।<br>
+• <b>B) continue:</b> অর্থ চালিয়ে যাওয়া বা অব্যাহত রাখা। এটি 'cut up'-এর অর্থ নয়।<br>
+• <b>C) tolerate:</b> অর্থ সহ্য করা বা বরদাশত করা। এটি 'cut up'-এর অর্থ নয়।<br>
+• <b>D) separate:</b> সঠিক উত্তর। 'Cut up' বলতে কেটে আলাদা করা বা পৃথক করা বোঝাতে পারে।`
+  },
+  {
+    q: "If you had informed me earlier, I—you.",
+    options: ["will meet", "would meet", "would have met", "had met"],
+    a: 2,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+সঠিক উত্তর হলো <b>would have met</b>। বাক্যটি Third Conditional-এর উদাহরণ। অতীতে কোনো শর্ত পূরণ না হওয়ার কারণে অতীতে একটি সম্ভাব্য ফল ঘটেনি—এমন অর্থ প্রকাশ করতে If-clause-এ past perfect এবং main clause-এ would have + past participle ব্যবহৃত হয়। পূর্ণ বাক্য: If you had informed me earlier, I would have met you.<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) will meet:</b> Future Simple; বর্তমান বা ভবিষ্যৎ সম্ভাবনা প্রকাশ করে, কিন্তু অতীতের অবাস্তব শর্তের সঙ্গে সঙ্গতিপূর্ণ নয়।<br>
+• <b>B) would meet:</b> এটি সাধারণত Second Conditional-এর ফলাফল বোঝাতে ব্যবহৃত হয়; এখানে অতীতের অসম্পন্ন শর্ত থাকায় এটি যথাযথ নয়।<br>
+• <b>C) would have met:</b> সঠিক উত্তর। Third Conditional-এ main clause-এ would have + past participle ব্যবহৃত হয়।<br>
+• <b>D) had met:</b> Past Perfect; এটি If-clause-এ ব্যবহৃত হতে পারে, কিন্তু main clause-এর ফলাফল হিসেবে একা এটি সঠিক নয়।`
+  },
+  {
+    q: "What is 'Lingua Franca'?",
+    options: ["Mother tongue", "Official language", "Foreign language", "Common language"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+'Lingua Franca' বলতে এমন একটি <b>Common language</b> বা সাধারণ যোগাযোগের ভাষাকে বোঝায়, যা ভিন্ন মাতৃভাষার মানুষদের মধ্যে পারস্পরিক যোগাযোগের জন্য ব্যবহৃত হয়। এটি সবসময় সংশ্লিষ্ট ব্যক্তিদের মাতৃভাষা হতে হবে এমন নয়।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) Mother tongue:</b> মাতৃভাষা হলো একজন ব্যক্তির শৈশব থেকে অর্জিত প্রথম ভাষা। Lingua Franca-এর সঙ্গে এটি এক নয়।<br>
+• <b>B) Official language:</b> কোনো রাষ্ট্র কর্তৃক সরকারি কাজে স্বীকৃত ভাষাকে official language বলা হয়। এটি Lingua Franca-এর সংজ্ঞা নয়।<br>
+• <b>C) Foreign language:</b> নিজের মাতৃভাষা ছাড়া অন্য ভাষাকে সাধারণভাবে foreign language বলা হয়।<br>
+• <b>D) Common language:</b> সঠিক উত্তর। ভিন্ন ভাষাভাষী মানুষের পারস্পরিক যোগাযোগের জন্য ব্যবহৃত সাধারণ ভাষাই Lingua Franca।`
+  },
+  {
+    q: "I haven't read the book—you mentioned.",
+    options: ["which", "what", "whom", "that"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+সঠিক উত্তর হলো <b>that</b>। এখানে 'that' একটি relative pronoun হিসেবে ব্যবহৃত হয়েছে এবং 'the book' নামপদটির পরিবর্তে relative clause-কে যুক্ত করেছে। পূর্ণ বাক্যটি হলো: I haven't read the book that you mentioned. এখানে 'that' object হিসেবে ব্যবহৃত হয়েছে।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) which:</b> 'Which' দিয়েও বাক্যটি ব্যাকরণগতভাবে সঠিক হতে পারে, কারণ এটি জড়বস্তুর antecedent-এর জন্য relative pronoun হিসেবে ব্যবহৃত হয়। তবে প্রদত্ত প্রশ্নে নির্ধারিত উত্তর 'that'।<br>
+• <b>B) what:</b> 'What' সাধারণত antecedent-সহ relative pronoun হিসেবে এভাবে ব্যবহৃত হয় না।<br>
+• <b>C) whom:</b> 'Whom' সাধারণত ব্যক্তিকে নির্দেশ করে এবং object হিসেবে ব্যবহৃত হয়; 'book'-এর ক্ষেত্রে এটি উপযুক্ত নয়।<br>
+• <b>D) that:</b> সঠিক উত্তর। 'That' এখানে 'the book'-কে নির্দেশ করে relative clause যুক্ত করেছে।`
+  },
+  {
+    q: "Which of the following sentences is grammatically correct?",
+    options: ["The old man died yesterday.", "The old man has died yesterday.", "The old man had died yesterday.", "The old man did died yesterday."],
+    a: 0,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+সঠিক বাক্য হলো <b>The old man died yesterday.</b> কারণ 'yesterday' একটি নির্দিষ্ট অতীত সময় নির্দেশ করে। নির্দিষ্ট অতীত সময়ের কোনো সম্পন্ন কাজ বোঝাতে সাধারণত Simple Past Tense ব্যবহৃত হয়। তাই 'died' সঠিক।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) The old man died yesterday.:</b> সঠিক উত্তর। 'Yesterday' থাকায় Simple Past 'died' সঠিকভাবে ব্যবহৃত হয়েছে।<br>
+• <b>B) The old man has died yesterday.:</b> ভুল। Present Perfect সাধারণত নির্দিষ্ট অতীত সময় যেমন 'yesterday'-এর সঙ্গে এভাবে ব্যবহৃত হয় না।<br>
+• <b>C) The old man had died yesterday.:</b> ভুল। Past Perfect সাধারণত অতীতে সংঘটিত দুটি ঘটনার মধ্যে অপেক্ষাকৃত আগের ঘটনা বোঝাতে ব্যবহৃত হয়; এখানে সেই প্রয়োজন নেই।<br>
+• <b>D) The old man did died yesterday.:</b> ভুল। 'Did' auxiliary ব্যবহৃত হলে মূল verb-এর base form হয়; তাই 'did die' হতে পারে, 'did died' নয়।`
+  },
+  {
+    q: "What kind of noun is 'girl'?",
+    options: ["Common", "Proper", "Abstract", "Collective"],
+    a: 0,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+'Girl' হলো <b>Common Noun</b>। Common noun কোনো শ্রেণি, জাতি, ব্যক্তি বা বস্তুর সাধারণ নাম বোঝায়। 'Girl' দ্বারা কোনো নির্দিষ্ট মেয়ের নাম নয়, বরং সাধারণভাবে একটি মেয়েকে বোঝানো হয়।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) Common:</b> সঠিক উত্তর। 'Girl' একটি সাধারণ শ্রেণির ব্যক্তিকে বোঝায়, তাই এটি Common Noun।<br>
+• <b>B) Proper:</b> Proper noun কোনো নির্দিষ্ট ব্যক্তি, স্থান বা প্রতিষ্ঠানের বিশেষ নাম বোঝায়, যেমন Rini বা Dhaka।<br>
+• <b>C) Abstract:</b> Abstract noun কোনো গুণ, অবস্থা, অনুভূতি বা ধারণার নাম বোঝায়, যেমন honesty বা beauty।<br>
+• <b>D) Collective:</b> Collective noun কোনো ব্যক্তি বা বস্তুর সমষ্টিকে বোঝায়, যেমন team বা committee।`
+  },
+  {
+    q: "Neither Rini nor Simi—qualified for the job.",
+    options: ["are", "were", "is", "have"],
+    a: 2,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+সঠিক উত্তর হলো <b>is</b>। 'Neither...nor' দ্বারা দুটি subject যুক্ত হলে সাধারণত verb কাছের subject-এর সঙ্গে সামঞ্জস্য রাখে। এখানে 'Simi' একবচন হওয়ায় verb হবে 'is'। পূর্ণ বাক্য: Neither Rini nor Simi is qualified for the job.<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) are:</b> 'Are' বহুবচন subject-এর সঙ্গে ব্যবহৃত হয়। এখানে কাছের subject 'Simi' একবচন হওয়ায় এটি সঠিক নয়।<br>
+• <b>B) were:</b> 'Were' বহুবচন বা নির্দিষ্ট subjunctive construction-এ ব্যবহৃত হয়; প্রদত্ত বাক্যে এটি প্রযোজ্য নয়।<br>
+• <b>C) is:</b> সঠিক উত্তর। কাছের subject 'Simi' একবচন হওয়ায় 'is' ব্যবহৃত হয়েছে।<br>
+• <b>D) have:</b> 'Have' এখানে tense ও subject-verb agreement উভয় দিক থেকেই উপযুক্ত নয়।`
+  },
+  {
+    q: "Many young people died—the nation.",
+    options: ["at", "for", "on", "with"],
+    a: 1,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+সঠিক উত্তর হলো <b>for</b>। 'Die for' ব্যবহারের মাধ্যমে কোনো ব্যক্তি, দেশ, জাতি, আদর্শ বা উদ্দেশ্যের জন্য প্রাণ দেওয়ার অর্থ প্রকাশ করা হয়। তাই 'Many young people died for the nation' অর্থ হলো অনেক তরুণ জাতির জন্য প্রাণ দিয়েছিল।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) at:</b> 'At' সাধারণত স্থান, সময় বা নির্দিষ্ট অবস্থান নির্দেশ করে; 'die at the nation' সঠিক ব্যবহার নয়।<br>
+• <b>B) for:</b> সঠিক উত্তর। 'Die for' কোনো ব্যক্তি, দেশ বা উদ্দেশ্যের জন্য প্রাণ দেওয়া বোঝায়।<br>
+• <b>C) on:</b> 'On' সাধারণত কোনো পৃষ্ঠ, দিন বা নির্দিষ্ট বিষয়ের সঙ্গে সম্পর্ক বোঝায়; এখানে সঠিক preposition নয়।<br>
+• <b>D) with:</b> 'With' সাধারণত সঙ্গে থাকা বা কোনো উপকরণ বোঝায়; 'die with the nation' প্রদত্ত অর্থ প্রকাশ করে না।`
+  },
+  {
+    q: "'She takes after her mother.' means—",
+    options: ["She takes care of her mother.", "She lives with her mother.", "She looks like her mother.", "She follows her mother everywhere."],
+    a: 2,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+'Take after' একটি phrasal verb, যার অর্থ হলো কারও <b>চেহারা, স্বভাব বা বৈশিষ্ট্যের সঙ্গে মিল থাকা</b>। তাই 'She takes after her mother' অর্থ হলো <b>She looks like her mother</b>।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) She takes care of her mother.:</b> এর অর্থ হলো সে তার মায়ের যত্ন নেয়। এটি 'take after'-এর অর্থ নয়।<br>
+• <b>B) She lives with her mother.:</b> এর অর্থ হলো সে তার মায়ের সঙ্গে বসবাস করে। এটিও 'take after'-এর অর্থ নয়।<br>
+• <b>C) She looks like her mother.:</b> সঠিক উত্তর। 'Take after' দ্বারা কারও চেহারা বা বৈশিষ্ট্যের সঙ্গে মিল থাকা বোঝায়।<br>
+• <b>D) She follows her mother everywhere.:</b> এর অর্থ হলো সে সর্বত্র তার মাকে অনুসরণ করে; 'take after'-এর এই অর্থ নয়।`
+  },
+  {
+    q: "Which spelling is correct?",
+    options: ["privilege", "priviledge", "privilage", "previlege"],
+    a: 0,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+সঠিক বানান হলো <b>privilege</b>। 'Privilege' শব্দের অর্থ বিশেষ অধিকার, সুবিধা বা সুযোগ। ইংরেজি বানানে এখানে 'i' এবং 'e'-এর বিন্যাস সঠিকভাবে মনে রাখা গুরুত্বপূর্ণ।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) privilege:</b> সঠিক উত্তর। এটিই 'বিশেষ অধিকার বা সুবিধা' অর্থের শুদ্ধ ইংরেজি বানান।<br>
+• <b>B) priviledge:</b> ভুল বানান। এখানে 'l' এর পরে অপ্রয়োজনীয় 'd' যুক্ত হয়েছে।<br>
+• <b>C) privilage:</b> ভুল বানান। শব্দের শেষাংশে 'age' ব্যবহার করা হয়েছে, যেখানে সঠিক বানান 'ilege'।<br>
+• <b>D) previlege:</b> ভুল বানান। শুরুতে 'pre' লেখা হয়েছে; সঠিক বানান 'pri' দিয়ে শুরু হয়।`
+  },
+  {
+    q: "দক্ষিণ এশিয়ার প্রথম দেশ হিসেবে স্টারলিংকের ইন্টারনেট চালু করে কোন দেশ?",
+    options: ["ভারত", "শ্রীলঙ্কা", "মালদ্বীপ", "নেপাল"],
+    a: 2,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+দক্ষিণ এশিয়ার প্রথম দেশ হিসেবে <b>মালদ্বীপে</b> স্টারলিংকের ইন্টারনেট সেবা চালু হয়। Starlink হলো SpaceX-এর স্যাটেলাইট-ভিত্তিক ইন্টারনেট সেবা, যা নিম্ন-পৃথিবী কক্ষপথে থাকা উপগ্রহের মাধ্যমে উচ্চগতির ইন্টারনেট সরবরাহ করে।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) ভারত:</b> ভারত দক্ষিণ এশিয়ার একটি গুরুত্বপূর্ণ দেশ হলেও এই প্রশ্নের নির্ধারিত তথ্য অনুযায়ী স্টারলিংক চালুর প্রথম দেশ নয়।<br>
+• <b>B) শ্রীলঙ্কা:</b> শ্রীলঙ্কা দক্ষিণ এশিয়ার দেশ হলেও এই প্রশ্নের সঠিক উত্তর নয়।<br>
+• <b>C) মালদ্বীপ:</b> সঠিক উত্তর। দক্ষিণ এশিয়ায় প্রথম স্টারলিংক ইন্টারনেট সেবা চালুর দেশ হিসেবে মালদ্বীপকে উল্লেখ করা হয়।<br>
+• <b>D) নেপাল:</b> নেপাল দক্ষিণ এশিয়ার একটি স্থলবেষ্টিত দেশ, তবে এই প্রশ্নের উত্তর নয়।`
+  },
+  {
+    q: "আফ্রিকার বৃহত্তম দেশ কোনটি?",
+    options: ["সুদান", "আলজেরিয়া", "লিবিয়া", "মিশর"],
+    a: 1,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+আয়তনের দিক থেকে আফ্রিকার বৃহত্তম দেশ হলো <b>আলজেরিয়া</b>। এর আয়তন প্রায় ২৩.৮ লাখ বর্গকিলোমিটার। ২০১১ সালে দক্ষিণ সুদান স্বাধীন হওয়ার পর আলজেরিয়া আফ্রিকার সবচেয়ে বড় দেশ হিসেবে অবস্থান করছে।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) সুদান:</b> সুদান আফ্রিকার উত্তর-পূর্বাঞ্চলের দেশ এবং আয়তনে আফ্রিকার অন্যতম বৃহৎ দেশ, তবে আলজেরিয়ার চেয়ে ছোট।<br>
+• <b>B) আলজেরিয়া:</b> সঠিক উত্তর। আয়তনের দিক থেকে এটি আফ্রিকার বৃহত্তম দেশ। রাজধানী আলজিয়ার্স।<br>
+• <b>C) লিবিয়া:</b> উত্তর আফ্রিকার বৃহৎ দেশ হলেও আয়তনে আলজেরিয়ার চেয়ে ছোট। রাজধানী ত্রিপোলি।<br>
+• <b>D) মিশর:</b> উত্তর-পূর্ব আফ্রিকার দেশ এবং নীলনদের জন্য বিখ্যাত; আয়তনে আলজেরিয়ার চেয়ে ছোট।`
+  },
+  {
+    q: "কোন সাগরের অস্তিত্ব নেই?",
+    options: ["Red Sea", "Arabian Sea", "Black Sea", "Blue Sea"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+প্রদত্ত অপশনগুলোর মধ্যে <b>Blue Sea</b> নামে কোনো স্বীকৃত ভৌগোলিক সাগর নেই। Red Sea, Arabian Sea এবং Black Sea—তিনটিই বাস্তব ও স্বীকৃত জলভৌগোলিক অঞ্চল।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) Red Sea:</b> সঠিকভাবে স্বীকৃত একটি সাগর, যা আফ্রিকা ও আরব উপদ্বীপের মধ্যবর্তী অঞ্চলে অবস্থিত।<br>
+• <b>B) Arabian Sea:</b> ভারত মহাসাগরের উত্তর-পশ্চিম অংশে অবস্থিত একটি গুরুত্বপূর্ণ সাগর।<br>
+• <b>C) Black Sea:</b> ইউরোপ ও এশিয়ার মধ্যবর্তী অঞ্চলে অবস্থিত একটি স্বীকৃত সাগর।<br>
+• <b>D) Blue Sea:</b> সঠিক উত্তর। 'Blue Sea' নামে কোনো স্বীকৃত প্রধান সাগর নেই।`
+  },
+  {
+    q: "সংবিধানের অনুচ্ছেদ মোট কয়টি?",
+    options: ["১৫০টি", "১৫২টি", "১৫৩টি", "১৫৫টি"],
+    a: 2,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+বাংলাদেশের সংবিধানে মোট <b>১৫৩টি অনুচ্ছেদ</b> রয়েছে। সংবিধান ১৯৭২ সালের ৪ নভেম্বর গণপরিষদে গৃহীত এবং ১৬ ডিসেম্বর ১৯৭২ কার্যকর হয়। এতে রাষ্ট্র পরিচালনার মূলনীতি, মৌলিক অধিকার, নির্বাহী বিভাগ, আইনসভা, বিচার বিভাগসহ রাষ্ট্রব্যবস্থার বিভিন্ন বিষয় নির্ধারিত হয়েছে।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) ১৫০টি:</b> এটি বাংলাদেশের সংবিধানের অনুচ্ছেদের সঠিক সংখ্যা নয়।<br>
+• <b>B) ১৫২টি:</b> এটি সঠিক সংখ্যা নয়।<br>
+• <b>C) ১৫৩টি:</b> সঠিক উত্তর। বাংলাদেশের সংবিধানে ১৫৩টি অনুচ্ছেদ রয়েছে।<br>
+• <b>D) ১৫৫টি:</b> এটি সংবিধানের অনুচ্ছেদের সঠিক সংখ্যা নয়।`
+  },
+  {
+    q: "বাংলাদেশের প্রধান আইন কর্মকর্তা—",
+    options: ["আইনমন্ত্রী", "প্রধান বিচারপতি", "অ্যাটর্নি জেনারেল", "আইন সচিব"],
+    a: 2,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+বাংলাদেশের প্রধান আইন কর্মকর্তা হলেন <b>অ্যাটর্নি জেনারেল</b>। তিনি রাষ্ট্রের পক্ষে আদালতে আইনগত বিষয়ে প্রতিনিধিত্ব করেন এবং সরকারের প্রধান আইনগত পরামর্শদাতা হিসেবে গুরুত্বপূর্ণ ভূমিকা পালন করেন।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) আইনমন্ত্রী:</b> তিনি আইন, বিচার ও সংসদবিষয়ক মন্ত্রণালয়ের রাজনৈতিক প্রধান; তবে বাংলাদেশের প্রধান আইন কর্মকর্তা হিসেবে অ্যাটর্নি জেনারেলকে গণ্য করা হয়।<br>
+• <b>B) প্রধান বিচারপতি:</b> তিনি সুপ্রিম কোর্টের বিচার বিভাগের প্রধান, কিন্তু সরকারের প্রধান আইন কর্মকর্তা নন।<br>
+• <b>C) অ্যাটর্নি জেনারেল:</b> সঠিক উত্তর। তিনি রাষ্ট্রের প্রধান আইন কর্মকর্তা।<br>
+• <b>D) আইন সচিব:</b> আইন মন্ত্রণালয়ের প্রশাসনিক দায়িত্বে গুরুত্বপূর্ণ কর্মকর্তা হলেও প্রধান আইন কর্মকর্তা নন।`
+  },
+  {
+    q: "বাংলাদেশের একমাত্র পাহাড়ী দ্বীপ কোনটি?",
+    options: ["সন্দ্বীপ", "হাতিয়া", "সেন্ট মার্টিন", "মহেশখালী"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+বাংলাদেশের একমাত্র পাহাড়ী দ্বীপ হিসেবে <b>মহেশখালী</b> পরিচিত। এটি কক্সবাজার জেলার অন্তর্গত এবং দ্বীপটির ভূপ্রকৃতিতে পাহাড়ি বৈশিষ্ট্য রয়েছে। মহেশখালীতে আদিনাথ মন্দিরও অবস্থিত।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) সন্দ্বীপ:</b> চট্টগ্রাম জেলার উপকূলীয় অঞ্চলের একটি দ্বীপ। এটি বাংলাদেশের উল্লেখযোগ্য দ্বীপ হলেও পাহাড়ী দ্বীপ নয়।<br>
+• <b>B) হাতিয়া:</b> নোয়াখালী জেলার উপকূলীয় অঞ্চলে অবস্থিত একটি বৃহৎ দ্বীপ।<br>
+• <b>C) সেন্ট মার্টিন:</b> বাংলাদেশের একমাত্র প্রবাল দ্বীপ হিসেবে পরিচিত। এটি পাহাড়ী দ্বীপ নয়।<br>
+• <b>D) মহেশখালী:</b> সঠিক উত্তর। এটি বাংলাদেশের একমাত্র পাহাড়ী দ্বীপ হিসেবে পরিচিত।`
+  },
+  {
+    q: "বাংলাদেশ কোন সংগঠনটির সদস্য নয়?",
+    options: ["SAARC", "OIC", "ASEAN", "BIMSTEC"],
+    a: 2,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+বাংলাদেশ <b>ASEAN</b>-এর সদস্য নয়। ASEAN-এর পূর্ণরূপ Association of Southeast Asian Nations। এটি দক্ষিণ-পূর্ব এশিয়ার দেশগুলোর আঞ্চলিক সংগঠন। অন্যদিকে বাংলাদেশ SAARC, OIC এবং BIMSTEC-এর সদস্য।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) SAARC:</b> South Asian Association for Regional Cooperation। বাংলাদেশ এই দক্ষিণ এশীয় আঞ্চলিক সংগঠনের প্রতিষ্ঠাতা সদস্য।<br>
+• <b>B) OIC:</b> Organisation of Islamic Cooperation। বাংলাদেশ এই মুসলিম দেশগুলোর আন্তর্জাতিক সংগঠনের সদস্য।<br>
+• <b>C) ASEAN:</b> সঠিক উত্তর। এটি দক্ষিণ-পূর্ব এশিয়ার আঞ্চলিক সংগঠন এবং বাংলাদেশ এর সদস্য নয়।<br>
+• <b>D) BIMSTEC:</b> Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation। বাংলাদেশ এর সদস্য এবং প্রতিষ্ঠাতা সদস্যদের একটি।`
+  },
+  {
+    q: "শহিদ আবু সাঈদ কোন তারিখে শহিদ হন?",
+    options: ["১৬ জুলাই ২০২৪", "১৮ জুলাই ২০২৪", "১৯ জুলাই ২০২৪", "২১ জুলাই ২০২৪"],
+    a: 0,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+বৈষম্যবিরোধী ছাত্র আন্দোলনের অন্যতম আলোচিত শহিদ <b>আবু সাঈদ ১৬ জুলাই ২০২৪</b> রংপুরে নিহত হন। তাঁর মৃত্যুর ঘটনা ২০২৪ সালের জুলাই আন্দোলনের গুরুত্বপূর্ণ ঘটনাগুলোর একটি হিসেবে ব্যাপকভাবে আলোচিত হয়।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) ১৬ জুলাই ২০২৪:</b> সঠিক উত্তর। এই তারিখে রংপুরে আবু সাঈদ নিহত হন।<br>
+• <b>B) ১৮ জুলাই ২০২৪:</b> জুলাই আন্দোলনের গুরুত্বপূর্ণ দিন হলেও আবু সাঈদের শহিদ হওয়ার তারিখ নয়।<br>
+• <b>C) ১৯ জুলাই ২০২৪:</b> আন্দোলনের ধারাবাহিকতায় গুরুত্বপূর্ণ দিন হলেও এটি আবু সাঈদের শহিদ হওয়ার তারিখ নয়।<br>
+• <b>D) ২১ জুলাই ২০২৪:</b> এটিও সঠিক তারিখ নয়।`
+  },
+  {
+    q: "বাংলাদেশের বৃহত্তম উন্নয়ন সহযোগী দেশ কোনটি?",
+    options: ["চীন", "ভারত", "যুক্তরাষ্ট্র", "জাপান"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+প্রদত্ত প্রশ্নের নির্ধারিত উত্তর অনুযায়ী বাংলাদেশের বৃহত্তম উন্নয়ন সহযোগী দেশ হলো <b>জাপান</b>। বাংলাদেশ-জাপান সম্পর্কের ক্ষেত্রে অবকাঠামো, যোগাযোগ, বিদ্যুৎ, অর্থনৈতিক উন্নয়ন ও বিভিন্ন উন্নয়ন প্রকল্পে জাপানের সহায়তা গুরুত্বপূর্ণ।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) চীন:</b> বাংলাদেশে অবকাঠামো ও বিভিন্ন উন্নয়ন প্রকল্পে চীনের উল্লেখযোগ্য ভূমিকা রয়েছে, তবে প্রদত্ত প্রশ্নের নির্ধারিত উত্তর চীন নয়।<br>
+• <b>B) ভারত:</b> বাংলাদেশের গুরুত্বপূর্ণ প্রতিবেশী ও উন্নয়ন সহযোগী দেশ; বিভিন্ন ক্ষেত্রে সহযোগিতা রয়েছে।<br>
+• <b>C) যুক্তরাষ্ট্র:</b> বাণিজ্য, উন্নয়ন ও অন্যান্য ক্ষেত্রে বাংলাদেশের গুরুত্বপূর্ণ অংশীদার হলেও এই প্রশ্নে নির্ধারিত উত্তর নয়।<br>
+• <b>D) জাপান:</b> সঠিক উত্তর। বাংলাদেশে দীর্ঘদিন ধরে বিভিন্ন উন্নয়ন প্রকল্পে জাপানের উন্নয়ন সহায়তা গুরুত্বপূর্ণ।`
+  },
+  {
+    q: "C.G.S পদ্ধতিতে দৈর্ঘ্যের একক কী?",
+    options: ["মিটার", "ফুট", "ইঞ্চি", "সেন্টিমিটার"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+C.G.S পদ্ধতিতে দৈর্ঘ্যের মৌলিক একক হলো <b>সেন্টিমিটার</b>। CGS-এর পূর্ণরূপ Centimetre-Gram-Second। এই পদ্ধতিতে দৈর্ঘ্য, ভর ও সময়ের মৌলিক একক যথাক্রমে সেন্টিমিটার, গ্রাম ও সেকেন্ড।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) মিটার:</b> SI পদ্ধতিতে দৈর্ঘ্যের মৌলিক একক মিটার। CGS পদ্ধতিতে এটি মৌলিক একক নয়।<br>
+• <b>B) ফুট:</b> ফুট একটি Imperial/US customary একক; CGS-এর মৌলিক একক নয়।<br>
+• <b>C) ইঞ্চি:</b> ইঞ্চি দৈর্ঘ্য পরিমাপের একটি একক হলেও CGS পদ্ধতির মৌলিক একক নয়।<br>
+• <b>D) সেন্টিমিটার:</b> সঠিক উত্তর। CGS পদ্ধতিতে দৈর্ঘ্যের মৌলিক একক সেন্টিমিটার।`
+  },
+  {
+    q: "The term PC means—",
+    options: ["Program Control", "Personal Computer", "Private Computer", "Personal Control"],
+    a: 1,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+কম্পিউটার প্রযুক্তিতে <b>PC</b> সাধারণত <b>Personal Computer</b>-এর সংক্ষিপ্ত রূপ। এটি একজন ব্যক্তির ব্যবহারের জন্য তৈরি সাধারণ উদ্দেশ্যের কম্পিউটারকে বোঝায়। Desktop এবং Laptop সাধারণত PC-এর উদাহরণ।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) Program Control:</b> এটি PC-এর প্রচলিত পূর্ণরূপ নয়।<br>
+• <b>B) Personal Computer:</b> সঠিক উত্তর। PC-এর প্রচলিত পূর্ণরূপ Personal Computer।<br>
+• <b>C) Private Computer:</b> এটি PC-এর স্বীকৃত প্রচলিত পূর্ণরূপ নয়।<br>
+• <b>D) Personal Control:</b> এটিও PC-এর প্রচলিত পূর্ণরূপ নয়।`
+  },
+  {
+    q: "What is the antonym of 'gentle'?",
+    options: ["kind", "mild", "polite", "rude"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+'Gentle' শব্দের অর্থ কোমল, নম্র, ভদ্র বা শান্ত স্বভাবের। এর বিপরীতার্থক শব্দ হলো <b>rude</b>, যার অর্থ অভদ্র বা অমার্জিত।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) kind:</b> অর্থ দয়ালু বা সদয়। এটি 'gentle'-এর বিপরীত নয়।<br>
+• <b>B) mild:</b> অর্থ কোমল, মৃদু বা শান্ত। এটি 'gentle'-এর কাছাকাছি অর্থ প্রকাশ করে।<br>
+• <b>C) polite:</b> অর্থ ভদ্র বা শিষ্ট। এটি 'gentle'-এর বিপরীত নয়।<br>
+• <b>D) rude:</b> সঠিক উত্তর। 'Rude' অর্থ অভদ্র বা অমার্জিত, যা 'gentle'-এর বিপরীতার্থক।`
+  },
+  {
+    q: "ERD এর পূর্ণরূপ কী?",
+    options: ["Economic Relations Division", "External Relations Department", "Economic Research Division", "External Revenue Division"],
+    a: 0,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+ERD-এর পূর্ণরূপ হলো <b>Economic Relations Division</b>। এটি বাংলাদেশের অর্থ মন্ত্রণালয়ের অধীন একটি গুরুত্বপূর্ণ বিভাগ, যা বৈদেশিক উন্নয়ন সহযোগিতা, ঋণ, অনুদান ও আন্তর্জাতিক অর্থনৈতিক সম্পর্কের বিভিন্ন বিষয়ে কাজ করে।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) Economic Relations Division:</b> সঠিক উত্তর। ERD-এর পূর্ণরূপ এটি এবং এটি অর্থ মন্ত্রণালয়ের অধীন।<br>
+• <b>B) External Relations Department:</b> এটি ERD-এর সঠিক পূর্ণরূপ নয়।<br>
+• <b>C) Economic Research Division:</b> শব্দগুলো অর্থনৈতিক গবেষণার সঙ্গে সম্পর্কিত হলেও ERD-এর সঠিক পূর্ণরূপ নয়।<br>
+• <b>D) External Revenue Division:</b> এটিও ERD-এর সঠিক পূর্ণরূপ নয়।`
+  },
+  {
+    q: "যমুনা রেলওয়ে সেতুটির দৈর্ঘ্য কত?",
+    options: ["৪.২ কি.মি.", "৪.৮ কি.মি.", "৫.২ কি.মি.", "৫.৮ কি.মি."],
+    a: 1,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+যমুনা রেলওয়ে সেতুর দৈর্ঘ্য প্রায় <b>৪.৮ কিলোমিটার</b>। এটি যমুনা নদীর ওপর নির্মিত একটি গুরুত্বপূর্ণ রেলসেতু, যা দেশের পূর্ব ও পশ্চিমাঞ্চলের রেল যোগাযোগকে আরও শক্তিশালী করেছে।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) ৪.২ কি.মি.:</b> এটি যমুনা রেলওয়ে সেতুর নির্ধারিত দৈর্ঘ্য নয়।<br>
+• <b>B) ৪.৮ কি.মি.:</b> সঠিক উত্তর। যমুনা রেলওয়ে সেতুর দৈর্ঘ্য প্রায় ৪.৮ কিলোমিটার।<br>
+• <b>C) ৫.২ কি.মি.:</b> এটি সঠিক দৈর্ঘ্য নয়।<br>
+• <b>D) ৫.৮ কি.মি.:</b> এটিও যমুনা রেলওয়ে সেতুর নির্ধারিত দৈর্ঘ্য নয়।`
+  },
+  {
+    q: "বিশ্বের কততম দেশ হিসেবে বাংলাদেশের মেট্রোরেল চালু হয়?",
+    options: ["৫৫তম", "৫৮তম", "৫৯তম", "৬০তম"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+প্রদত্ত প্রশ্নের নির্ধারিত উত্তর অনুযায়ী বাংলাদেশ বিশ্বের <b>৬০তম দেশ</b> হিসেবে মেট্রোরেল চালু করে। ঢাকায় বাংলাদেশের প্রথম মেট্রোরেল ব্যবস্থা চালু হয় এবং এটি দেশের গণপরিবহন ব্যবস্থায় একটি গুরুত্বপূর্ণ সংযোজন।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) ৫৫তম:</b> প্রদত্ত প্রশ্নের নির্ধারিত তথ্য অনুযায়ী এটি সঠিক নয়।<br>
+• <b>B) ৫৮তম:</b> এটি সঠিক উত্তর নয়।<br>
+• <b>C) ৫৯তম:</b> এটিও প্রদত্ত প্রশ্নের নির্ধারিত উত্তর নয়।<br>
+• <b>D) ৬০তম:</b> সঠিক উত্তর। প্রচলিত সাধারণ জ্ঞান প্রশ্নে বাংলাদেশকে বিশ্বের ৬০তম মেট্রোরেল চালু করা দেশ হিসেবে উল্লেখ করা হয়।`
+  },
+  {
+    q: "নবায়নযোগ্য শক্তি উৎসের একটি উদাহরণ হলো—",
+    options: ["কয়লা", "প্রাকৃতিক গ্যাস", "পেট্রোলিয়াম", "সূর্য"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+নবায়নযোগ্য শক্তির একটি প্রধান উৎস হলো <b>সূর্য</b>। সৌরশক্তি সূর্যের বিকিরণ থেকে পাওয়া যায় এবং এটি প্রাকৃতিকভাবে পুনরায় উৎপন্ন হয়। তাই সৌরশক্তিকে Renewable Energy-এর গুরুত্বপূর্ণ উৎস হিসেবে গণ্য করা হয়।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) কয়লা:</b> কয়লা একটি জীবাশ্ম জ্বালানি এবং এটি অনবীকরণযোগ্য শক্তির উৎস।<br>
+• <b>B) প্রাকৃতিক গ্যাস:</b> প্রাকৃতিক গ্যাস জীবাশ্ম জ্বালানি এবং এটি অনবীকরণযোগ্য।<br>
+• <b>C) পেট্রোলিয়াম:</b> পেট্রোলিয়ামও জীবাশ্ম জ্বালানি এবং সীমিত প্রাকৃতিক সম্পদ।<br>
+• <b>D) সূর্য:</b> সঠিক উত্তর। সূর্য থেকে পাওয়া সৌরশক্তি একটি নবায়নযোগ্য শক্তির উৎস।`
+  },
+  {
+    q: "প্রাকৃতিক গ্যাসের প্রধান উপাদান হলো—",
+    options: ["ইথেন", "প্রোপেন", "বিউটেন", "মিথেন"],
+    a: 3,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+প্রাকৃতিক গ্যাসের প্রধান উপাদান হলো <b>মিথেন</b>। মিথেনের রাসায়নিক সংকেত CH₄। প্রাকৃতিক গ্যাসে মিথেনের পাশাপাশি অল্প পরিমাণে ইথেন, প্রোপেন, বিউটেনসহ অন্যান্য গ্যাস থাকতে পারে।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) ইথেন:</b> ইথেন প্রাকৃতিক গ্যাসে থাকতে পারে, তবে এটি প্রধান উপাদান নয়।<br>
+• <b>B) প্রোপেন:</b> প্রোপেন প্রাকৃতিক গ্যাসে অল্প পরিমাণে থাকতে পারে এবং LPG-এরও একটি উপাদান।<br>
+• <b>C) বিউটেন:</b> বিউটেনও হাইড্রোকার্বন এবং প্রাকৃতিক গ্যাসে সামান্য পরিমাণে থাকতে পারে।<br>
+• <b>D) মিথেন:</b> সঠিক উত্তর। মিথেন প্রাকৃতিক গ্যাসের প্রধান উপাদান এবং এর রাসায়নিক সংকেত CH₄।`
+  },
+  {
+    q: "জাতীয় সংসদ ভবনের স্থপতি কে?",
+    options: ["লুই আই কান", "মাজহারুল ইসলাম", "এফ. আর. খান", "লে করবুজিয়ে"],
+    a: 0,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+বাংলাদেশের জাতীয় সংসদ ভবনের প্রধান স্থপতি ছিলেন বিখ্যাত মার্কিন স্থপতি <b>লুই আই কান</b>। ঢাকার শেরেবাংলা নগরে অবস্থিত জাতীয় সংসদ ভবন তাঁর অন্যতম শ্রেষ্ঠ স্থাপত্যকর্ম। ভবনটির নকশায় জ্যামিতিক আকৃতি, আলো-বাতাসের ব্যবহার এবং জলাধারের সমন্বয় বিশেষভাবে উল্লেখযোগ্য।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) লুই আই কান:</b> সঠিক উত্তর। তিনি জাতীয় সংসদ ভবনের নকশা প্রণয়ন করেন।<br>
+• <b>B) মাজহারুল ইসলাম:</b> তিনি বাংলাদেশের অন্যতম খ্যাতিমান স্থপতি এবং আধুনিক স্থাপত্যের পথিকৃৎ; তবে জাতীয় সংসদ ভবনের প্রধান স্থপতি নন।<br>
+• <b>C) এফ. আর. খান:</b> তিনি বিশ্বখ্যাত বাংলাদেশি-আমেরিকান প্রকৌশলী ও স্থপতি, বিশেষ করে উচ্চ ভবনের কাঠামোগত নকশার জন্য বিখ্যাত।<br>
+• <b>D) লে করবুজিয়ে:</b> তিনি বিখ্যাত সুইস-ফরাসি স্থপতি ও নগর পরিকল্পনাবিদ; বাংলাদেশের জাতীয় সংসদ ভবনের স্থপতি তিনি নন।`
+  },
+  {
+    q: "বিশ্বের সবচেয়ে বেশি মুসলিম অধ্যুষিত দেশ কোনটি?",
+    options: ["পাকিস্তান", "ইন্দোনেশিয়া", "বাংলাদেশ", "নাইজেরিয়া"],
+    a: 1,
+    explanation: `<b>মূল তথ্য ও সঠিক ব্যাখ্যা:</b><br>
+মোট মুসলিম জনসংখ্যার দিক থেকে বিশ্বের সবচেয়ে বেশি মুসলিম অধ্যুষিত দেশ হলো <b>ইন্দোনেশিয়া</b>। দেশটির মোট জনসংখ্যার বৃহৎ অংশ মুসলিম এবং এর ফলে ইন্দোনেশিয়ায় বিশ্বের সর্ববৃহৎ মুসলিম জনসংখ্যা রয়েছে।<br><br>
+<b>অপশনসমূহের বিস্তারিত তথ্য:</b><br>
+• <b>A) পাকিস্তান:</b> পাকিস্তান বিশ্বের অন্যতম বৃহৎ মুসলিম-অধ্যুষিত দেশ এবং এর জনসংখ্যার বিপুল অংশ মুসলিম।<br>
+• <b>B) ইন্দোনেশিয়া:</b> সঠিক উত্তর। মোট মুসলিম জনসংখ্যার দিক থেকে ইন্দোনেশিয়া বিশ্বের শীর্ষে।<br>
+• <b>C) বাংলাদেশ:</b> বাংলাদেশও বিশ্বের অন্যতম বৃহৎ মুসলিম-অধ্যুষিত দেশ এবং জনসংখ্যার অধিকাংশ মুসলিম।<br>
+• <b>D) নাইজেরিয়া:</b> নাইজেরিয়ায় উল্লেখযোগ্য সংখ্যক মুসলিম জনগোষ্ঠী রয়েছে, তবে মোট মুসলিম জনসংখ্যার দিক থেকে ইন্দোনেশিয়ার চেয়ে কম।`
+  },
+];
+
+    const quizContainer = document.getElementById('quizContainer');
+    const scoreCounter = document.getElementById('scoreCounter');
+    const correctCounter = document.getElementById('correctCounter');
+    const wrongCounter = document.getElementById('wrongCounter');
+    const searchInput = document.getElementById('searchInput');
+    const answerKeyGrid = document.getElementById('answerKeyGrid');
+    const timerDisplay = document.getElementById('timerDisplay');
+
+    let userAnswers = new Array(questions.length).fill(null);
+    let candidateName = "Guest";
+    let timerInterval = null;
+    let totalSeconds = 20 * 60;
+    let isExamFinished = false;
+
+    document.getElementById('mcqCountDisplay').innerText = `MCQ সংখ্যা = ${questions.length}`;
+
+    let audioCtx = null;
+    function playClickSound() {
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.05);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.05);
+        } catch (e) {
+            console.log("Audio play failed", e);
+        }
+    }
+
+    // Advanced & Reliable Speech Synthesis Engine (Female Loud Voice)
+    let synthVoices = [];
+
+    function populateVoices() {
+        if ('speechSynthesis' in window) {
+            synthVoices = window.speechSynthesis.getVoices();
+        }
+    }
+
+    if ('speechSynthesis' in window) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window)) return;
+
+        window.speechSynthesis.cancel(); // Reset active speech
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.volume = 1;     // Maximum Loudness
+        utterance.rate = 0.95;    // Clear Speech Pace
+        utterance.pitch = 1.25;   // Higher pitch for Female tone
+
+        if (synthVoices.length === 0) {
+            synthVoices = window.speechSynthesis.getVoices();
+        }
+
+        // Search for Female Voice options
+        const femaleVoice = synthVoices.find(v => 
+            v.lang.startsWith('en') && 
+            (v.name.includes('Female') || 
+             v.name.includes('Zira') || 
+             v.name.includes('Google US English') || 
+             v.name.includes('Samantha') || 
+             v.name.includes('Jenny') ||
+             v.name.includes('Natural'))
+        );
+
+        if (femaleVoice) {
+            utterance.voice = femaleVoice;
+        }
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // 3) Main Function Royal Theme Colors
+    const bgThemes = {
+        royal: 'linear-gradient(135deg, #0b0d1b 0%, #1a1c4b 50%, #0d0f28 100%)',
+        midnight: 'linear-gradient(135deg, #130924 0%, #1a0b2e 50%, #2a1147 100%)',
+        emerald: 'linear-gradient(135deg, #062016 0%, #0a2e20 50%, #114732 100%)',
+        charcoal: 'linear-gradient(135deg, #121212 0%, #1c1c1c 50%, #2b2b2b 100%)',
+        sunset: 'linear-gradient(135deg, #2b0b18 0%, #3d1022 50%, #54172f 100%)',
+        ocean: 'linear-gradient(135deg, #081d2c 0%, #0c2b40 50%, #123e5c 100%)'
+    };
+
+    function changeBgColor(themeKey) {
+        if (bgThemes[themeKey]) {
+            document.body.style.background = bgThemes[themeKey];
+            document.body.style.backgroundAttachment = 'fixed';
+        }
+    }
+
+    function startExam() {
+        const inputName = document.getElementById('candidateName').value.trim();
+        if (inputName !== "") {
+            candidateName = inputName;
+        }
+        document.getElementById('displayCandidateName').innerText = `Examinee: ${candidateName}`;
+        document.getElementById('startModal').classList.add('hidden');
+        
+        // 5) Sign Up Voice Trigger (Female Loud Voice)
+        const welcomeMessage = "Welcome to Monjur Academy. Please solve the questions properly. We want you to be efficient in marking MCQ. It will lead you to your dream job.";
+        speakText(welcomeMessage);
+
+        initQuiz();
+        startTimer();
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (totalSeconds <= 0) {
+                clearInterval(timerInterval);
+                alert("সময় শেষ! আপনার পরীক্ষা স্বয়ংক্রিয়ভাবে জমা দেওয়া হচ্ছে।");
+                finishExam(false);
+            } else {
+                totalSeconds--;
+                let m = Math.floor(totalSeconds / 60);
+                let s = totalSeconds % 60;
+                timerDisplay.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            }
+        }, 1000);
+    }
+
+    function initQuiz() {
+        quizContainer.innerHTML = '';
+        answerKeyGrid.innerHTML = '';
+        
+        questions.forEach((data, index) => {
+            const card = document.createElement('div');
+            card.className = 'glass-card p-6 question-card relative';
+            card.dataset.index = index;
+            card.innerHTML = `
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="badge">Question ${index + 1}</span>
+                    <span class="text-sm text-dim">BCS, NTRCA, BANK</span>
+                </div>
+                <h3 class="text-lg font-semibold mb-6">${data.q}</h3>
+                <div class="space-y-3">
+                    ${data.options.map((opt, i) => `
+                        <button class="option-btn" onclick="selectAnswer(${index}, ${i}, this)">
+                            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 mr-4 text-xs border border-white/10">
+                                ${String.fromCharCode(65 + i)}
+                            </span>
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+                
+                <!-- 7) Explain (AI) Function Kept Intact -->
+                <div class="flex justify-end mt-4">
+                    <button onclick="getAIExplanation(${index})" class="px-4 py-2 bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/40 text-purple-200 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition backdrop-blur-md shadow-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i> Explain (AI)
+                    </button>
+                </div>
+
+                <!-- Answer Display Container -->
+                <div id="ans-${index}" class="answer-display">
+                    Answer: ${String.fromCharCode(65 + data.a)}. ${data.options[data.a]}
+                </div>
+
+                <!-- AI Explanation Box Area -->
+                <div id="ai-box-${index}" class="hidden"></div>
+            `;
+            quizContainer.appendChild(card);
+
+            const keyItem = document.createElement('div');
+            keyItem.className = 'bg-white/5 p-2 rounded text-center border border-white/10';
+            keyItem.innerHTML = `<span class="text-dim">Q${index+1}</span> <span class="text-accent">→ ${String.fromCharCode(65 + data.a)}</span>`;
+            answerKeyGrid.appendChild(keyItem);
+        });
+    }
+
+    // Explain AI Function (Maintained)
+    function getAIExplanation(index) {
+        playClickSound();
+        const aiBox = document.getElementById(`ai-box-${index}`);
+        aiBox.classList.remove('hidden');
+        aiBox.className = 'ai-explanation-box';
+        
+        const qData = questions[index];
+        renderAIContent(aiBox, qData.explanation || "এই প্রশ্নটির কোনো বিস্তারিত ব্যাখ্যা দেওয়া নেই।", index);
+    }
+
+    // Render Detailed Explanation Content
+    function renderAIContent(element, fullHtmlText, index) {
+        const correctOpt = questions[index].options[questions[index].a];
+        element.innerHTML = `
+            <div class="flex items-center justify-between border-b border-purple-500/30 pb-2 mb-3">
+                <div class="flex items-center gap-2 font-bold text-purple-300">
+                    <i class="fa-solid fa-robot text-purple-400 text-lg"></i> AI Explanation
+                </div>
+                <span class="text-xs bg-purple-500/20 text-purple-300 px-2.5 py-1 rounded-full border border-purple-400/30 font-mono">Detailed Analysis</span>
+            </div>
+            <div class="text-white/90 text-sm leading-relaxed space-y-2">
+                <div class="text-base font-bold text-green-400 mb-2">
+                    <i class="fa-solid fa-circle-check mr-1"></i> সঠিক উত্তর: ${String.fromCharCode(65 + questions[index].a)}) ${correctOpt}
+                </div>
+                <div>${fullHtmlText}</div>
+            </div>
+        `;
+    }
+
+    function selectAnswer(qIdx, selectedIdx, btn) {
+        if (isExamFinished) return;
+        
+        playClickSound();
+
+        const card = btn.closest('.question-card');
+        const buttons = card.querySelectorAll('.option-btn');
+        
+        buttons.forEach(b => b.classList.remove('selected-option'));
+        btn.classList.add('selected-option');
+        
+        userAnswers[qIdx] = selectedIdx;
+        let solved = userAnswers.filter(a => a !== null).length;
+        scoreCounter.innerText = `${solved}/${questions.length} Solved`;
+    }
+
+    function triggerCelebration() {
+        if (typeof confetti === 'function') {
+            const count = 200;
+            const defaults = { origin: { y: 0.7 } };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+    }
+
+    function finishExam(manualSubmit = true) {
+        if (isExamFinished) return;
+        
+        if (manualSubmit) {
+            if (!confirm("আপনি কি নিশ্চিত যে পরীক্ষা জমা দিতে চান?")) return;
+        }
+        isExamFinished = true;
+        clearInterval(timerInterval);
+        
+        triggerCelebration();
+
+        let correctCount = 0;
+        let wrongCount = 0;
+        
+        questions.forEach((q, idx) => {
+            const card = quizContainer.children[idx];
+            const buttons = card.querySelectorAll('.option-btn');
+            const ansBox = document.getElementById(`ans-${idx}`);
+            const selected = userAnswers[idx];
+            if (selected !== null) {
+                if (selected === q.a) {
+                    buttons[selected].classList.add('correct');
+                    correctCount++;
+                } else {
+                    buttons[selected].classList.add('wrong');
+                    buttons[q.a].classList.add('correct');
+                    wrongCount++;
+                }
+            } else {
+                buttons[q.a].classList.add('correct');
+            }
+            ansBox.style.display = 'block';
+        });
+
+        const negativeDeduction = wrongCount * 0.25;
+        const netScore = correctCount - negativeDeduction;
+        
+        let solvedTotal = userAnswers.filter(a => a !== null).length;
+        scoreCounter.innerText = `${solvedTotal}/${questions.length} Solved`;
+        correctCounter.innerText = `Correct: ${correctCount}`;
+        wrongCounter.innerText = `Wrong: ${wrongCount}`;
+        
+        const resultSection = document.getElementById('resultSection');
+        resultSection.classList.remove('hidden');
+        document.getElementById('resultSummary').innerText = 
+            `পরীক্ষার্থী: ${candidateName} | স্কোর: ${netScore.toFixed(2)} / ${questions.length} (সঠিক: ${correctCount}, ভুল: ${wrongCount}, মাইনাস মার্ক: -${negativeDeduction.toFixed(2)})`;
+        
+        calculateSolvingEfficiency(netScore, questions.length);
+
+        document.getElementById('keySolutionSection').classList.remove('hidden');
+        saveAndShowRank(candidateName, netScore, correctCount, wrongCount, negativeDeduction);
+        resultSection.scrollIntoView({ behavior: 'smooth' });
+
+        // 6) Female Loud Voice Result Announce
+        const resultVoiceText = `Congratulations ${candidateName}! You have finished the exam. Your net score is ${netScore.toFixed(2)} out of ${questions.length}. You got ${correctCount} correct answers and ${wrongCount} wrong answers.`;
+        speakText(resultVoiceText);
+    }
+
+    function calculateSolvingEfficiency(netScore, totalQuestions) {
+        if (totalQuestions === 0) return;
+        const efficiencyPercentage = Math.max(0, ((netScore / totalQuestions) * 100)).toFixed(2);
+        
+        let meritStatus = "";
+        let statusColor = "text-blue-400";
+        if (efficiencyPercentage >= 80) {
+            meritStatus = "অসাধারণ মেধা ও চমৎকার দক্ষতা!";
+            statusColor = "text-cyan-300";
+        } else if (efficiencyPercentage >= 60) {
+            meritStatus = "ভালো দক্ষতা, আরও সামান্য অনুশীলন প্রয়োজন।";
+            statusColor = "text-blue-300";
+        } else if (efficiencyPercentage >= 40) {
+            meritStatus = "গড় দক্ষতা, আরও বেশি গুরুত্ব দেওয়া প্রয়োজন।";
+            statusColor = "text-yellow-300";
+        } else {
+            meritStatus = "পর্যাপ্ত দক্ষতা অর্জন হয়নি, নিবিড় অনুশীলন দরকার।";
+            statusColor = "text-red-400";
+        }
+
+        const container = document.getElementById('efficiencyContainer');
+        container.innerHTML = `
+            <div class="glass-card-blue p-6 my-4 border border-cyan-400/30 text-center">
+                <div class="flex justify-center items-center gap-2 mb-2">
+                    <i class="fa-solid fa-chart-line text-cyan-400 text-2xl"></i>
+                    <h3 class="text-xl font-bold text-cyan-300">Solving Efficiency</h3>
+                </div>
+                <div class="text-4xl font-extrabold text-cyan-400 my-2">
+                    ${efficiencyPercentage}%
+                </div>
+                <p class="text-sm font-medium ${statusColor} tracking-wide">
+                    সামগ্রিক মেধার রেটিং: ${meritStatus}
+                </p>
+            </div>
+        `;
+    }
+
+    function saveAndShowRank(name, netScore, correct, wrong, negative) {
+        let leaderboard = JSON.parse(localStorage.getItem('monjur_academy_ranks')) || [];
+        
+        leaderboard.push({
+            name: name,
+            netScore: parseFloat(netScore.toFixed(2)),
+            correct: correct,
+            wrong: wrong,
+            negative: parseFloat(negative.toFixed(2)),
+            date: new Date().getTime()
+        });
+        
+        leaderboard.sort((a, b) => b.netScore - a.netScore);
+        localStorage.setItem('monjur_academy_ranks', JSON.stringify(leaderboard));
+        const tbody = document.getElementById('rankTableBody');
+        tbody.innerHTML = '';
+        leaderboard.forEach((user, i) => {
+            const tr = document.createElement('tr');
+            tr.className = user.name === name ? "bg-accent/10 font-bold" : "";
+            tr.innerHTML = `
+                <td class="py-2.5 px-3">#${i + 1}</td>
+                <td class="py-2.5 px-3">${user.name}</td>
+                <td class="py-2.5 px-3 text-accent">${user.netScore}/${questions.length}</td>
+                <td class="py-2.5 px-3 text-correct">${user.correct}</td>
+                <td class="py-2.5 px-3 text-wrong">${user.wrong}</td>
+                <td class="py-2.5 px-3 text-red-400">-${user.negative}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+        document.getElementById('rankSection').classList.remove('hidden');
+    }
+
+    function restartExam() {
+        if (confirm("আপনি কি নতুন করে পরীক্ষা শুরু করতে চান?")) {
+            clearInterval(timerInterval);
+            isExamFinished = false;
+            userAnswers = new Array(questions.length).fill(null);
+            totalSeconds = 20 * 60;
+            timerDisplay.innerText = "20:00";
+            scoreCounter.innerText = `0/${questions.length} Solved`;
+            correctCounter.innerText = "Correct: 0";
+            wrongCounter.innerText = "Wrong: 0";
+            
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('rankSection').classList.add('hidden');
+            document.getElementById('keySolutionSection').classList.add('hidden');
+            document.getElementById('startModal').classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function generateResultText() {
+        let correct = parseInt(correctCounter.innerText.replace('Correct: ', '')) || 0;
+        let wrong = parseInt(wrongCounter.innerText.replace('Wrong: ', '')) || 0;
+        let negative = wrong * 0.25;
+        let netScore = correct - negative;
+        return `📊 *Exam Result - Monjur Academy*\n👤 Examinee: ${candidateName}\n✅ Correct: ${correct}\n❌ Wrong: ${wrong}\n⚠️ Negative Mark: -${negative.toFixed(2)}\n📝 Net Score: ${netScore.toFixed(2)}/${questions.length}`;
+    }
+
+    function shareResultWhatsApp() {
+        const text = encodeURIComponent(generateResultText());
+        window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function copyResultText() {
+        navigator.clipboard.writeText(generateResultText()).then(() => {
+            alert("ফলাফল ক্লিপবোর্ডে কপি করা হয়েছে!");
+        });
+    }
+
+    searchInput.addEventListener('input', (e) => {
+        const term = e.target.value.toLowerCase();
+        document.querySelectorAll('.question-card').forEach(card => {
+            const text = card.innerText.toLowerCase();
+            card.style.display = text.includes(term) ? 'block' : 'none';
+        });
+    });
+
+    function toggleAllAnswers(show) {
+        document.querySelectorAll('.answer-display').forEach(el => {
+            el.style.display = show ? 'block' : 'none';
+        });
+        if (show) {
+            document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+                const card = btn.closest('.question-card');
+                const qIdx = parseInt(card.dataset.index);
+                if (idx % 4 === questions[qIdx].a) {
+                    btn.classList.add('correct');
+                }
+            });
+        } else {
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('correct', 'wrong');
+            });
+        }
+    }
+
+    function copyKey() {
+        const keyText = questions.map((q, i) => `Q${i+1}: ${String.fromCharCode(65 + q.a)}`).join('\n');
+        navigator.clipboard.writeText(keyText).then(() => {
+            alert("Answer Key copied to clipboard!");
+        });
+    }
+</script>
+</body>
+</html>
